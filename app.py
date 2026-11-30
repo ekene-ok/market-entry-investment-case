@@ -8,6 +8,8 @@ import numpy as np
 import pandas as pd
 import altair as alt
 import streamlit as st
+
+import site_shell
 from model.investment_model import load, city_cash_flows, YEARS
 
 st.set_page_config(page_title="Should a delivery app launch in Atlantic Canada?", page_icon="🛵", layout="centered",
@@ -35,8 +37,7 @@ p, li {{ color: {INK}; font-size: 1.02rem; line-height: 1.55; }}
 .fig .n {{ font-size: 1.7rem; font-weight: 600; color: {INK}; font-variant-numeric: tabular-nums; }}
 .fig .l {{ color: {MUTED}; font-size: 0.9rem; max-width: 22ch; line-height: 1.35; }}
 .note {{ color: {MUTED}; font-size: 0.9rem; }}
-.foot {{ border-top: 1px solid {RULE}; margin-top: 3rem; padding-top: 1rem; color: {MUTED}; font-size: 0.92rem; }}
-.foot a {{ color: {INK}; }}
+{site_shell.css(INK, MUTED, RULE)}
 </style>""", unsafe_allow_html=True)
 
 a, cities = load()
@@ -66,6 +67,7 @@ for k, v in DEFAULTS.items():
     st.session_state.setdefault(k, v)
 
 
+st.markdown(site_shell.masthead(), unsafe_allow_html=True)
 st.title("Should a delivery app launch in Atlantic Canada?")
 st.markdown("<p class='sub'>A five-year business case for Halifax, St. John's, Moncton, Saint John and Fredericton. "
             "Pick a scenario or change the assumptions, and the case is re-run 5,000 times with realistic "
@@ -205,7 +207,5 @@ with st.expander("Most likely case, year by year"):
                 f"to {money(np.percentile(npv, 90), 1)}. The app runs {N:,} simulations, so results can differ slightly "
                 "from the 10,000-run analysis on GitHub.</p>", unsafe_allow_html=True)
 
-st.markdown("""<div class='foot'>Made by Ekene Okafor. Read the <a href="https://github.com/ekene-ok/market-entry-investment-case">full analysis and code on GitHub</a>,
-or <a href="https://linkedin.com/in/cnokafor">connect on LinkedIn</a>.<br>
-Sources: Statistics Canada 2021 Census; Dalhousie Agri-Food Analytics Lab survey (2025); DoorDash merchant research;
-Vividata (2020). Other inputs are labelled planning assumptions in the repository.</div>""", unsafe_allow_html=True)
+st.markdown(site_shell.footer("market-entry-investment-case", "full analysis and code on GitHub",
+                               "Sources: Statistics Canada 2021 Census; Dalhousie Agri-Food Analytics Lab survey (2025); DoorDash merchant research; Vividata (2020). Other inputs are labelled planning assumptions in the repository."), unsafe_allow_html=True)
