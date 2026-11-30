@@ -13,11 +13,17 @@ A food delivery company is considering launching in Atlantic Canada's five large
 - **Delivery cost is the deciding factor.** When couriers cost $9 per order or less, Halifax turns positive (+$0.51M), and more so with a bigger market share (+$1.33M)
 - **Winning more customers alone isn't enough** without keeping delivery costs down
 
-![Halifax is the only city with a real chance of paying back](charts/01_chance_of_payback_by_city.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/01_chance_of_payback_by_city_dark.png">
+  <img alt="Halifax is the only city with a real chance of paying back" src="charts/01_chance_of_payback_by_city.png">
+</picture>
 
 **How to read it:** each bar is the share of the 10,000 runs in which a city's launch paid back within five years.
 
-![Halifax only makes money if couriers cost $9 an order or less](charts/02_what_has_to_be_true.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/02_what_has_to_be_true_dark.png">
+  <img alt="Halifax only makes money if couriers cost $9 an order or less" src="charts/02_what_has_to_be_true.png">
+</picture>
 
 ## What I'd do
 

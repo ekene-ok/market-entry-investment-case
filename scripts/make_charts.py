@@ -17,10 +17,12 @@ SRC = "10,000 Monte Carlo simulations of demand, pricing and cost; assumptions i
 # Chart 1: chance of a positive five-year NPV by city
 mc = pd.read_csv(RES / "monte_carlo_by_city.csv").sort_values("prob_npv_positive", ascending=False)
 fig, ax = b.chart(height=4.2, label_in=1.35)
-b.hbar(ax, mc.city.tolist(), (mc.prob_npv_positive * 100).tolist(), {0}, lambda v: f"{v:.0f}%", HL)
+b.hbar(ax, mc.city.tolist(), (mc.prob_npv_positive * 100).tolist(), {0}, lambda v: f"{v:.0f}%", HL, room=0.4)
 b.titles(fig, "Halifax is the only city with a real chance of paying back",
          "Chance of a positive five-year NPV for a standalone launch")
 b.credit(fig, SRC)
+_p = [round(v) for v in mc.prob_npv_positive * 100]
+b.note_after(ax, f"{_p[0]}%", f"{_p[0] / _p[1]:.1f} times the next city")
 b.save(fig, OUT / "01_chance_of_payback_by_city.png")
 
 # Chart 2: what has to be true for Halifax
